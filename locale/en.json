@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-plugin-customize",
+    "description": "The DSH customization bundle: one package shipping two child plugins, Git workspace toolbox and Session project path, both enabled by default. Git workspace toolbox shows a branch switcher and a Commit & push button on the New Session screen beside the workspace and preset controls, and on the left of the composer toolbar (after the permission and mode controls) once a conversation has content. Session project path shows each session's working directory as a small subtitle under its title in the left sidebar session list. Open this bundle's details and toggle the two child plugins individually under Components: keep either one, both, or neither."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "dsh-plugin-customize-git",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Git 工作区工具箱子插件：在新建会话页与有内容的会话输入栏显示分支切换器与「提交代码并推送」按钮。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "git-core.js",
+    "client.js",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

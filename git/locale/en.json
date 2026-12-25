@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Git workspace toolbox",
+    "description": "Adds a branch switcher and a Commit & push button for the current Git workspace: on the New Session screen beside the workspace and preset controls, and on the left of the composer toolbar (after the permission and mode controls) once a conversation has content. The switcher lists local branches and shows the current branch, change count, and ahead/behind state; switching runs git switch. Clicking Commit & push only sends the prompt “提交代码并推送” to the AI in the current session; the AI decides how to commit and push, and the plugin itself never commits or pushes. Non-Git workspaces show no controls. Switch conflicts and other Git errors show the reason returned by Git. The plugin adds no custom session events; the button sends an ordinary user prompt without overwriting an unsent draft."
+  }
+}

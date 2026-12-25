@@ -1,0 +1,32 @@
+{
+  "name": "dsh-plugin-customize-session-path",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "会话项目路径子插件：在左侧会话列表中，每个会话标题下方以小字显示其工作目录（项目路径）。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      dsh-plugin-customize-git:
+        specifier: link:./git
+        version: link:git
+      dsh-plugin-customize-session-path:
+        specifier: link:./session-path
+        version: link:session-path

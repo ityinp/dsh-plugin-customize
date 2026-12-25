@@ -1,0 +1,11 @@
+# dsh-plugin-customize 整合包
+# 一个包内包含两个完整的子插件包（各自带 Host 与 Client）；安装后在
+# 「插件 → 已安装 → dsh-plugin-customize → 包含的组件」里可分别开启/关闭。
+# 两个子插件包是本包的 dependencies（link: 指向包内子目录），rows 使用裸包名；
+# DSH 会把 bundle 插入的插件名绑定到该 bundle 自己的依赖副本（bundle plugin），
+# 因此无需把子插件单独安装到 profile。
+- insert:
+    - id: dsh-plugin-customize-git
+      name: dsh-plugin-customize-git
+    - id: dsh-plugin-customize-session-path
+      name: dsh-plugin-customize-session-path

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session project path",
+    "description": "Shows each session's working directory under its title in the left sidebar session list, as a small project-path subtitle. The path stays visible at rest and on hover; blank New Session rows and sessions without a directory keep the original single-line look. Turning the plugin off restores the single-line rows."
+  }
+}
