@@ -1,0 +1,5 @@
+# 独立安装 Git 工作区工具箱子包时，由本子包挂载自己的插件行。
+# 整合包 dsh-plugin-customize 通过根目录的 cordis.patch.yml 挂载同一行。
+- insert:
+    - id: dsh-plugin-customize-git
+      name: dsh-plugin-customize-git

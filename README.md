@@ -1,6 +1,6 @@
 # dsh-plugin-customize
 
-DeepSeek Harness 的自定义整合包：把原来的「Git 工作区工具箱」与「会话项目路径」合并为一个插件包，同时保留两个子插件各自独立的开关。
+DeepSeek Harness 的自定义整合包：把原来的「Git 工作区工具箱」与「会话项目路径」合并为一个插件包，同时保留两个子插件各自独立的开关。两个子插件也能各自作为独立 bundle 单独安装。
 
 ## 包含的组件
 
@@ -24,6 +24,22 @@ DeepSeek Harness 的自定义整合包：把原来的「Git 工作区工具箱�
 > 请勿同时启用旧的独立插件 `@local/git-workspace-toolbox` 或 `@local/session-path-sidebar`，否则同一功能会出现两份控件。
 
 > 安装或移动本目录：`node_modules/` 是 `pnpm install` 生成的子包链接，必须保留。若把本目录拷贝到其他位置后 `node_modules/` 丢失，请先在本目录执行 `pnpm install`，再到 **插件 → 添加插件** 选择本目录安装。子插件行使用裸包名，DSH 会通过本包 `dependencies` 中声明的 `link:` 子包完成解析。
+
+## 单独安装某个子插件（可选）
+
+除整合包外，两个子插件各自也是可独立安装的 bundle，可只安装其中一个：
+
+```sh
+# Git 工作区工具箱
+dsh plugin --profile web add github:ityinp/dsh-plugin-customize#path:/git
+
+# 会话项目路径
+dsh plugin --profile web add github:ityinp/dsh-plugin-customize#path:/session-path
+```
+
+把 `web` 换成实际使用的 profile 名称（桌面版通常是 `desktop`）。本地开发时，也可以把 `git/` 或 `session-path/` 子目录直接作为插件目录安装；子包自身没有依赖，不需要根目录的 `node_modules/`。
+
+> **不要同时安装整合包和任一个独立子插件**：它们注册相同的插件行 id（`dsh-plugin-customize-git` / `dsh-plugin-customize-session-path`），同时启用会让同一功能出现两份控件。想同时使用两个功能时，安装整合包即可。
 
 ## 功能
 
@@ -61,14 +77,16 @@ dsh-plugin-customize/
 ├─ locale/{zh,en}.json   # 整合包标题与描述
 ├─ README.md
 ├─ git/                  # 子插件 1：Git 工作区工具箱（独立 package.json + Host + Client）
-│  ├─ package.json       # name: dsh-plugin-customize-git，dsh.client 声明
+│  ├─ package.json       # name: dsh-plugin-customize-git，dsh.bundle + dsh.client 声明
+│  ├─ cordis.patch.yml   # 独立安装时挂载自身的插件行
 │  ├─ index.js           # Host：注册 /api/dsh-plugin-customize-git 路由
 │  ├─ git-core.js        # 纯 Node.js Git 操作
 │  ├─ client.js          # Client：分支切换器、提交提示词按钮、通知
 │  ├─ locale/{zh,en}.json
 │  └─ icon.svg
 └─ session-path/         # 子插件 2：会话项目路径（独立 package.json + Host + Client）
-   ├─ package.json       # name: dsh-plugin-customize-session-path，dsh.client 声明
+   ├─ package.json       # name: dsh-plugin-customize-session-path，dsh.bundle + dsh.client 声明
+   ├─ cordis.patch.yml   # 独立安装时挂载自身的插件行
    ├─ index.js           # Host：空实现，渲染由 Client 负责
    ├─ client.js          # Client：会话行路径副标题与样式
    ├─ locale/{zh,en}.json
@@ -81,7 +99,8 @@ dsh-plugin-customize/
   - `dsh-plugin-customize-git`
   - `dsh-plugin-customize-session-path`
 - 这两行命中的是本包 `dependencies` 声明的子包：DSH 会把 bundle 插入的插件名绑定到该 bundle 自己的依赖副本（bundle plugin），子包目录里的 `package.json` 声明了各自的 `name`、`dsh.client` 与导出，所以客户端模块按子包独立加载。
-- DSH 的客户端模块按**包**加载；因此两个子功能各自是一个独立包（各有 `package.json`、`dsh.client`、`client.js`），这样关闭某个子插件行时它对应的客户端 UI 才会一并卸载，实现真正的独立开关。两个子包不是单独的 bundle，不需要也不能单独安装。
+- DSH 的客户端模块按**包**加载；因此两个子功能各自是一个独立包（各有 `package.json`、`dsh.client`、`client.js`），这样关闭某个子插件行时它对应的客户端 UI 才会一并卸载，实现真正的独立开关。
+- 两个子包还各自声明了 `dsh.bundle.patch`（`git/cordis.patch.yml`、`session-path/cordis.patch.yml`），因此既能由整合包统一挂载，也能各自作为独立 bundle 安装。同时使用两个功能时仍推荐只安装整合包。
 - 两个子插件保留原实现与主题变量（`--dsw-alias-*`），无构建步骤，纯 JavaScript。
 - 会话项目路径样式由 `:has()` 选择器限定在带 `.dsh-session-path-line` 的会话行，不影响其他侧栏行。
 

@@ -18,11 +18,13 @@
     "git/git-core.js",
     "git/client.js",
     "git/package.json",
+    "git/cordis.patch.yml",
     "git/locale/*.json",
     "git/icon.svg",
     "session-path/index.js",
     "session-path/client.js",
     "session-path/package.json",
+    "session-path/cordis.patch.yml",
     "session-path/locale/*.json",
     "session-path/icon.svg"
   ],
